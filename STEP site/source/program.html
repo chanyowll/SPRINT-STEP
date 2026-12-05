@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Program · SPRINT-STEP</title>
-<meta name="description" content="How SPRINT-STEP runs: one topic a week over 12 weeks, online learning sessions, weekly mentoring, Saturday feedback panels, on-site events, Demo Day and graduation — with the STEP 2.5 schedule, October 2026 to February 2027.">
+<meta name="description" content="How SPRINT-STEP runs: one topic a week over 11 weeks, online learning sessions, weekly mentoring, Saturday feedback panels, on-site events, Demo Day and graduation — with the STEP 2.5 schedule, October 2026 to February 2027.">
 <link rel="icon" href="assets/step-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,7 +257,7 @@
         <ul class="meta-list">
           <li><span class="k">Program Launch</span><span class="v">Week 1 · October 29–30, 2026</span></li>
           <li><span class="k">Site visits</span><span class="v">Week 1 · November 4–6, 2026</span></li>
-          <li><span class="k">Mid-Program Checkpoint</span><span class="v">Week 6 · December 17–18, 2026</span></li>
+          <li><span class="k">Mid-Program Checkpoint</span><span class="v">Week 7 · January 7–8, 2027</span></li>
         </ul>
       </div>
     </div>
@@ -271,8 +271,8 @@
           their technology roadmap, and submit the FASTRAC capsule. The next day is the graduation ceremony,
           ecosystem networking and a mixer with investors.</p>
         <ul class="meta-list">
-          <li><span class="k">Demo Day</span><span class="v">Week 12 · Thursday, February 18, 2027</span></li>
-          <li><span class="k">Graduation</span><span class="v">Week 12 · Friday, February 19, 2027</span></li>
+          <li><span class="k">Demo Day</span><span class="v">Week 11 · Thursday, February 4, 2027</span></li>
+          <li><span class="k">Graduation</span><span class="v">Week 11 · Friday, February 5, 2027</span></li>
           <li><span class="k">Also</span><span class="v">Technology roadmap, FASTRAC capsule submission</span></li>
         </ul>
       </div>
@@ -284,7 +284,7 @@
     <div class="section-head">
       <div class="eyebrow">This cycle</div>
       <h2>The STEP 2.5 schedule</h2>
-      <p class="muted">October 20, 2026 to February 19, 2027, week by week. Learning sessions are on
+      <p class="muted">October 20, 2026 to February 5, 2027, week by week. Learning sessions are on
          Tuesdays and feedback sessions on Saturdays, online, unless the schedule says otherwise.</p>
     </div>
 
@@ -301,7 +301,7 @@
         </span>
         <span><b>Every Saturday</b>A feedback session — five-minute video, then a panel takes questions</span>
       </div>
-      <p class="rh-note">Both run every teaching week, Week 1 to Week 11, except the Week 6 checkpoint. The Christmas break, December 21 to January 3, is not counted as a week.</p>
+      <p class="rh-note">Both run every teaching week, Week 1 to Week 9. The Week 7 checkpoint is on site with a Saturday review, and Week 10 (Pre-Demo Day) has a learning session only. The Christmas break, December 21 to January 3, is not counted as a week.</p>
     </div>
 
     <div class="tl2" id="tl"></div>
@@ -417,16 +417,16 @@ SCH.timeline().forEach(x => {
   const big = x.kind === "onsite" || x.kind === "orientation";
   g.items.push({ d: SCH.fmtRange(x.date, x.end), t: big ? (x.kind === "onsite" ? "onsite" : "milestone") : KIND[x.kind],
                  w: what, c: "W" + x.week, n: note, s: x.date, e: x.end || x.date });
-  /* the break sits between Week 6 and Week 7 (dates from the schedule) */
-  if (x.week === 6 && x.kind === "onsite") {
-    TIMELINE.push({ m: "Christmas break", items: [{ d: "Dec 21 – Jan 3", t: "note", w: "Holiday break", n: "No sessions. Week 7 starts Tuesday, January 5." }] });
+  /* the break sits between Week 6 and the Week 7 checkpoint (dates from the schedule) */
+  if (x.week === 6 && x.kind === "feedback") {
+    TIMELINE.push({ m: "Christmas break", items: [{ d: "Dec 21 – Jan 3", t: "note", w: "Holiday break", n: "No sessions. Week 7 starts Monday, January 4; its first session is Thursday, January 7." }] });
   }
 });
 
 const MODULES = [
   { phase: "Weeks 0–4", title: "Find the market", weeks: [0, 1, 2, 3, 4] },
-  { phase: "Weeks 5–8", title: "Validate, protect and sell", weeks: [5, 6, 7, 8] },
-  { phase: "Weeks 9–12", title: "Pitch, plan and fund", weeks: [9, 10, 11, 12] },
+  { phase: "Weeks 5–7", title: "Validate, plan and protect", weeks: [5, 6, 7] },
+  { phase: "Weeks 8–11", title: "Pitch, plan and fund", weeks: [8, 9, 10, 11] },
 ].map(col => ({ phase: col.phase, title: col.title, items: col.weeks.map(n => {
   const w = SCH.byWeek(n);
   return { c: w.code, t: w.title, h: SCH.fmtRange(w.starts, w.ends), d: w.produce };
