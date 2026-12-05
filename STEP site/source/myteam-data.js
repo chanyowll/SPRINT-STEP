@@ -97,10 +97,10 @@
     ]);
 
     /* the weeks that have a team output and a feedback session (W2–W11
-       in STEP 2.5), plus Demo Day (W12), which the panel also scores */
+       in STEP 2.5), plus Demo Day (W11), which the panel also scores */
     const S = window.STEP_SCHEDULE;
     const isSim = n => !!(S && S.isSim && S.isSim(n));
-    const scoredWeek = n => !S || !S.byWeek(n) ? n >= 1 : (S.byWeek(n).output || n === 12);
+    const scoredWeek = n => !S || !S.byWeek(n) ? n >= 1 : (S.byWeek(n).output || n === 11);
     const weekly = mods.filter(m => (Number(m.week_no) >= 1 || isSim(m.week_no)) && scoredWeek(Number(m.week_no)))
       .map(m => Object.assign({}, m, S && S.byWeek(m.week_no) ? { short: S.byWeek(m.week_no).short, axis: S.byWeek(m.week_no).axis } : {}));
     const handinWeek = n => !S || !S.byWeek(n) ? true : !!S.byWeek(n).output;
@@ -230,7 +230,7 @@
       implementing_agency: team.implementing_agency,
       region: team.region,
       week_no: cw,
-      weeks_total: Number(opt.weeksTotal) || 12,
+      weeks_total: Number(opt.weeksTotal) || 11,
       members: roster,
       outputs,
       trajectory: outputs.map(o => ({ week: o.week, code: o.code, score: o.score })),
