@@ -100,9 +100,9 @@ window.MOCK = (function () {
   const teams = groups;
 
   /* ---------------------------------------------------------------------
-     Program weeks (W0–W12) & sessions
+     Program weeks (W0–W11) & sessions
      --------------------------------------------------------------------- */
-  /* one entry per program week, W0–W12 — the same rows as the modules
+  /* one entry per program week, W0–W11 — the same rows as the modules
      table in the database */
   const modules = SCHED.weeks.map(w => ({
     code: w.code, week_no: w.week, title: w.title, short: w.short,
@@ -119,13 +119,13 @@ window.MOCK = (function () {
   const announcements = [];          // the real ones live in the announcements table
 
   /* Panel score sheets, one per feedback session. W4 competitive
-     advantage, W5 business model validation, W6 finance (presented at the
-     checkpoint), W7 go-to-market and W12 Demo Day carry over the STEP 2
+     advantage, W5 business model validation, W6 go-to-market, W7 finance
+     (presented at the checkpoint) and W11 Demo Day carry over the STEP 2
      sheets for the same topic (criteria and weights unchanged). W1 market
-     mapping, W2 market research, W3 refined value proposition, W8 selling,
-     W9 pitching, W10 technology roadmapping and W11 the FASTRAC proposal are
+     mapping, W2 market research, W3 refined value proposition, W8 pitching
+     and W9 technology roadmapping with the FASTRAC proposal draft are
      STEP 2.5 sheets written from each week's stated outputs; weights add
-     to 100. */
+     to 100. W10 (Pre-Demo Day) has no sheet. */
   const SCORE_SHEETS = {
       /* the two simulation weeks (Week S1, Week S2) — practice sheets only */
       "W-2": [
@@ -179,46 +179,35 @@ window.MOCK = (function () {
           { label: "Go-to-Market Gantt Chart", weight: 30, hint: "Assess whether the group reconfigured their Go-to-Market Gantt Chart for the weeks up to Demo Day, in preparation for their final pitch." },
         ],
       W6: [
-          { label: "Ratio Interpretation and Application", weight: 25, hint: "Assess the accuracy and relevance of the financial ratios presented (e.g., liquidity, profitability, efficiency). Consider how well the presenters interpret the results and connect them to the financial health and operational performance of the business." },
-          { label: "Capital Budgeting Analysis", weight: 25, hint: "Review the clarity and correctness of capital budgeting calculations such as Payback Period and Internal Rate of Return (IRR). Examine whether the evaluation of investment feasibility is well-reasoned and aligned with the startup’s strategic goals." },
-          { label: "Cost-Benefit and Breakeven Analysis", weight: 25, hint: "Assess how effectively the cost-benefit analysis and breakeven points are calculated and explained. Consider whether the presenters clearly demonstrate the relationship between costs, revenues, and profitability thresholds." },
-          { label: "Analytical Reasoning and Financial Insight", weight: 25, hint: "Evaluate the depth of financial insight and analytical thinking reflected in the overall output. Consider how well the team uses data to draw conclusions, support decision-making, and reflect on the financial viability of the venture." },
-        ],
-      W7: [
           { label: "Strategy Canvas", weight: 25, hint: "Assess how well the team developed their Strategy Canvas." },
           { label: "Lean Canvas", weight: 25, hint: "Assess how complete and coherent the Lean Canvas was." },
           { label: "Channel Selection (Bullseye Framework)", weight: 25, hint: "Assess how effectively the team identified, prioritized, and justified their chosen channels for reaching the target market using the Bullseye Framework." },
           { label: "Go-to-Market Gantt Chart", weight: 25, hint: "Assess how clear, feasible, and well-structured the team’s Go-to-Market Gantt Chart was." },
         ],
-      W8: [
-          { label: "Opening with the Problem", weight: 20, hint: "Assess whether the team opened with the customer’s problem rather than with the technology." },
-          { label: "Listening and Discovery", weight: 20, hint: "Assess whether the team asked and listened, drawing out how the customer handles the problem today and what it costs them." },
-          { label: "Quantified Value Proposition", weight: 25, hint: "Assess whether the team showed the value in the customer’s own numbers." },
-          { label: "Handling Objections", weight: 20, hint: "Assess how well the team handled the objections raised, such as price, risk and switching." },
-          { label: "Concrete Next Step", weight: 15, hint: "Assess whether the team asked for a concrete next step, such as a trial, a visit or a letter of intent." },
+      W7: [
+          { label: "Ratio Interpretation and Application", weight: 25, hint: "Assess the accuracy and relevance of the financial ratios presented (e.g., liquidity, profitability, efficiency). Consider how well the presenters interpret the results and connect them to the financial health and operational performance of the business." },
+          { label: "Capital Budgeting Analysis", weight: 25, hint: "Review the clarity and correctness of capital budgeting calculations such as Payback Period and Internal Rate of Return (IRR). Examine whether the evaluation of investment feasibility is well-reasoned and aligned with the startup’s strategic goals." },
+          { label: "Cost-Benefit and Breakeven Analysis", weight: 25, hint: "Assess how effectively the cost-benefit analysis and breakeven points are calculated and explained. Consider whether the presenters clearly demonstrate the relationship between costs, revenues, and profitability thresholds." },
+          { label: "Analytical Reasoning and Financial Insight", weight: 25, hint: "Evaluate the depth of financial insight and analytical thinking reflected in the overall output. Consider how well the team uses data to draw conclusions, support decision-making, and reflect on the financial viability of the venture." },
         ],
-      W9: [
+      W8: [
           { label: "Structure", weight: 25, hint: "Assess whether the pitch has the problem, solution, market, business model, evidence and ask, all in a logical order." },
           { label: "Delivery", weight: 25, hint: "Assess whether the pitch stayed within five minutes, was confident, and was understandable to a non-specialist." },
           { label: "Evidence", weight: 20, hint: "Assess whether the claims are backed by the work of the earlier weeks (market research, value proposition, competition, validation)." },
           { label: "The Ask", weight: 15, hint: "Assess whether the ask is specific, justified, and tied to what it will achieve." },
           { label: "Handling Questions", weight: 15, hint: "Assess whether the team answered the panel directly, without losing the thread." },
         ],
-      W10: [
-          { label: "Technology Readiness Level", weight: 25, hint: "Assess whether the team stated the technology’s current readiness level honestly, and the level the market needs." },
-          { label: "Milestones", weight: 25, hint: "Assess whether the milestones in between are clear, such as prototype, pilot, certification and first production." },
-          { label: "Timing and Cost", weight: 20, hint: "Assess whether each milestone carries a realistic timing and cost." },
-          { label: "Risks and Owners", weight: 15, hint: "Assess whether the risks on the way are identified, with an owner for each." },
-          { label: "Alignment with Plans", weight: 15, hint: "Assess whether the roadmap lines up with the go-to-market plan and the financial projection." },
+      W9: [
+          { label: "Technology Readiness Level", weight: 15, hint: "Assess whether the team stated the technology’s current readiness level honestly, and the level the market needs." },
+          { label: "Milestones", weight: 15, hint: "Assess whether the milestones in between are clear, such as prototype, pilot, certification and first production." },
+          { label: "Timing and Cost", weight: 10, hint: "Assess whether each milestone carries a realistic timing and cost." },
+          { label: "Risks and Owners", weight: 10, hint: "Assess whether the risks on the way are identified, with an owner for each." },
+          { label: "Project Profile and Case", weight: 15, hint: "Assess whether the project profile and the case are complete, consistent, and drawn from the team’s earlier outputs." },
+          { label: "Market and Commercial Viability", weight: 15, hint: "Assess the target market, competition, channels and a sales forecast that a reviewer can follow." },
+          { label: "Resources and Budget", weight: 10, hint: "Assess whether people, equipment and money by year are justified." },
+          { label: "Proposal Draft Readiness", weight: 10, hint: "Assess how close the FASTRAC draft is to a proposal DOST could receive as it stands." },
         ],
       W11: [
-          { label: "Project Profile and Case", weight: 20, hint: "Assess whether the project profile and the case are complete, consistent, and drawn from the team’s earlier outputs." },
-          { label: "Market and Commercial Viability", weight: 20, hint: "Assess the target market, competition, channels and a sales forecast that a reviewer can follow." },
-          { label: "The Plan", weight: 20, hint: "Assess whether the methodology, technology roadmap, and expected outputs and outcomes are clearly laid out." },
-          { label: "Resources and Budget", weight: 20, hint: "Assess whether people, equipment and money by year are justified." },
-          { label: "Readiness", weight: 20, hint: "Assess how close the draft is to a proposal DOST could receive as it stands." },
-        ],
-      W12: [
           { label: "Market Opportunity", weight: 20, hint: "Market Potential or Market Size & Opportunity (Highlights scope, growth potential, and demand.)" },
           { label: "Financial Viability", weight: 20, hint: "Financial Sustainability or Business Viability (Focuses on revenue model, cost structure, and path to profitability.)" },
           { label: "Customer Understanding and Business Model", weight: 10, hint: "Customer Insight & Business Model (Emphasizes clarity of customer needs and how the business delivers value.)" },
@@ -245,19 +234,19 @@ window.MOCK = (function () {
       { id: "tr1", name: "Mr. Antonio P. Feria Jr.", short: "Sir Tony", initials: "AF", org: "Ateneo de Manila University",
         focus: "Value proposition, and measuring the value", modules: ["W2", "W3"], criteria: ["W1"] },
       { id: "tr2", name: "Mr. George Omer Denis S. Quitoriano", short: "Sir GQ", initials: "GQ", org: "Ateneo de Manila University",
-        focus: "Competitive advantage, business model validation, go-to-market and selling", modules: ["W4", "W5", "W7", "W8"] },
+        focus: "Competitive advantage, business model validation, go-to-market", modules: ["W4", "W5", "W6"] },
       { id: "tr3", name: "Mr. Mike Tan", short: "Sir Mike", initials: "MT", org: "Ateneo de Manila University",
         focus: "Topics to be announced", modules: [] },
       { id: "tr4", name: "Engr. Benjamin N. Mirasol", short: "Sir Benjie", initials: "BM", org: "Ateneo de Manila University",
-        focus: "Technology roadmapping", modules: ["W10"] },
+        focus: "Technology roadmapping", modules: ["W9"] },
       { id: "tr5", name: "Dr. Proceso “Jon” Fernandez", short: "Doc Jon", initials: "JF", org: "Ateneo de Manila University",
-        focus: "Intellectual property, at the Mid-Program Checkpoint", modules: ["W6"] },
+        focus: "Intellectual property, at the Mid-Program Checkpoint", modules: ["W7"] },
       { id: "tr6", name: "Mr. Steve Chaves", short: "Sir Steve", initials: "SC", org: "Ateneo de Manila University",
-        focus: "FASTRAC proposal workshop", modules: ["W11"] },
+        focus: "FASTRAC proposal drafting", modules: ["W9"] },
       { id: "tr7", name: "Mr. Bienvenido Garcia", short: "Sir Bien", initials: "BG", org: "Ateneo de Manila University",
         focus: "Topics to be announced", modules: [], criteria: ["W1.1"] },
       { id: "tr8", name: "Mr. Dominic Fargas Jr.", short: "Sir Dom", initials: "DF", org: "University of the Philippines",
-        focus: "Pitching skills", modules: ["W9"] },
+        focus: "Pitching skills", modules: ["W8"] },
     ],
 
     mentors: [
@@ -285,13 +274,13 @@ window.MOCK = (function () {
       title: "SPRINT-STEP MENTORS ACCOMPLISHMENTS REPORT",
       endorsedBy: "May Ann A. Udtojan-Albis", endorsedRole: "Project Leader",
     },
-    /* One plan per program week (W1–W12), matched to the STEP 2.5 Master
+    /* One plan per program week (W1–W11), matched to the STEP 2.5 Master
        Timeline topics. Where a STEP 2 mentors' report covered the same topic,
        its activities are carried over word for word (W3 measured value, W4
        competitive advantage, W5 business model validation, W7 go-to-market).
        Weeks with a topic that is new in STEP 2.5 (W1, W2, W8, W9, W10) are
-       drafted from the schedule itself and marked source: "schedule"; W6 and
-       W11 are drafted from that week's panel score sheet. */
+       drafted from the schedule itself and marked source: "schedule"; W7
+       is drafted from that week's panel score sheet. */
     mentorPlans: (SCHED.simulation ? [
       { code: "W-2", week: -2, topic: SCHED.byWeek(-2).title, source: "schedule", tasks: [
         { text: "Help the team line up three short customer conversations for the week (simulation)." },
@@ -340,7 +329,16 @@ window.MOCK = (function () {
         { text: "Guide the group in transitioning their Business Model Canvas from startup to scale-up." },
         { text: "Assist the group in reconfiguring their Go-to-Market Gantt Chart for the weeks up to Demo Day" },
       ] },
-      { code: "W6", week: 6, topic: SCHED.byWeek(6).title, source: "scoresheet", tasks: [
+      { code: "W6", week: 6, topic: SCHED.byWeek(6).title, tasks: [
+        { text: "Help the team develop their Strategy Canvas" },
+        { text: "Help the team complete their Lean Canvas" },
+        { text: "Guide the group in creating their Bullseye Framework" },
+        { text: "Guide the group in developing their Go-to-Market Gantt Chart" },
+      ] },
+      { code: "CU", week: null, label: "Catch-up week", topic: "Catch Up Mentoring Session", tasks: [
+        { text: "Meet with the team to catch up on the progress of their technology." },
+      ] },
+      { code: "W7", week: 7, topic: SCHED.byWeek(7).title, source: "scoresheet", tasks: [
         { text: "Help the team outline an IP strategy for their technology." },
         { text: "Guide the team in completing their Financial Analysis:", lead: true },
         { text: "Ratio interpretation and application — liquidity, profitability, efficiency" },
@@ -348,37 +346,19 @@ window.MOCK = (function () {
         { text: "Cost-benefit and breakeven analysis" },
         { text: "Analytical reasoning and financial insight drawn from the model" },
       ] },
-      { code: "W7", week: 7, topic: SCHED.byWeek(7).title, tasks: [
-        { text: "Help the team develop their Strategy Canvas" },
-        { text: "Help the team complete their Lean Canvas" },
-        { text: "Guide the group in creating their Bullseye Framework" },
-        { text: "Guide the group in developing their Go-to-Market Gantt Chart" },
-      ] },
       { code: "W8", week: 8, topic: SCHED.byWeek(8).title, source: "schedule", tasks: [
-        { text: "Help the team prepare a sales conversation for one real target customer, from the customer's problem to a next step." },
-        { text: "Rehearse with the team the three objections the customer is most likely to raise, and how to answer them." },
-        { text: "Help the team decide the concrete next step to ask for: a trial, a visit or a letter of intent." },
-      ] },
-      { code: "CU", week: null, label: "Catch-up week", topic: "Catch Up Mentoring Session", tasks: [
-        { text: "Meet with the team to catch up on the progress of their technology." },
-      ] },
-      { code: "W9", week: 9, topic: SCHED.byWeek(9).title, source: "schedule", tasks: [
         { text: "Help the team build the spine of their pitch, from the problem to the ask." },
         { text: "Listen to a timed run of the pitch and give feedback before the panel." },
         { text: "Help the team prepare answers to the hardest questions they expect." },
       ] },
-      { code: "W10", week: 10, topic: SCHED.byWeek(10).title, source: "schedule", tasks: [
+      { code: "W9", week: 9, topic: SCHED.byWeek(9).title, source: "schedule", tasks: [
         { text: "Help the team place their technology on the readiness scale, now and where the market needs it to be." },
         { text: "Guide the team in setting milestones from prototype to market, with the timing and cost of each." },
         { text: "Help the team name the risks on the way, with an owner for each." },
-      ] },
-      { code: "W11", week: 11, topic: SCHED.byWeek(11).title, source: "scoresheet", tasks: [
         { text: "Guide the team in completing their FASTRAC proposal draft: project profile, the case, the plan, resources and budget." },
-        { text: "Help the team estimate the costs and revenues behind their business model." },
-        { text: "Guide the team in setting out their spin-off's roles, responsibilities and equity." },
         { text: "Help the team check that the budget and milestone plan are ones a reviewer can follow." },
       ] },
-      { code: "W12", week: 12, topic: "Preparation for Demo Day", tasks: [
+      { code: "W10", week: 10, topic: SCHED.byWeek(10).title, tasks: [
         { text: "Provide guidance and support to the team as they prepare for their final pitch at the STEP Demo Day" },
       ] },
     ]),
@@ -403,20 +383,20 @@ window.MOCK = (function () {
        Titles, dates and modes come from the STEP 2.5 schedule. A week's
        score sheet carries over the STEP 2 criteria for the same topic, or
        a STEP 2.5 sheet for the new topics; every feedback session and the
-       checkpoint has one. Demo Day (W12) uses the STEP 2 Demo Day sheet. */
+       checkpoint has one. Demo Day (W11) uses the STEP 2 Demo Day sheet. */
     sessions: SCHED.weeks.map(w => ({
       code: w.code, week: w.week, sim: !!w.sim, title: w.title, short: w.short, topic: w.topic,
-      tag: w.week === 12 ? "Demo Day" : undefined,
+      tag: w.week === 11 ? "Demo Day" : undefined,
       trainer: w.trainer || "Trainer to be announced",
       mode: Array.from(new Set(w.sessions.filter(x => x.kind !== "holiday").map(x => x.mode))).join(" + "),
       coverage: w.sessions.map(x => SCHED.dayName(x.date).slice(0, 3) + (x.end ? "–" + SCHED.dayName(x.end).slice(0, 3) : "") + " " + SCHED.fmtRange(x.date, x.end) + " · " +
         ({ learning: x.adjusted ? "Adjusted learning session" : "Learning session", feedback: "Feedback session",
            orientation: "Online orientation", onsite: "On site", holiday: "Holiday" }[x.kind]) + ": " + x.title).join("\n"),
-      deliverable: w.output || w.week === 12 ? w.produce : "—",
+      deliverable: w.output || w.week === 11 ? w.produce : "—",
       assess: SCORE_SHEETS[w.code] || [],
       criteria_pending: !!w.output && !SCORE_SHEETS[w.code],
     })),
-    /* every score sheet now belongs to a week (Demo Day is W12) */
+    /* every score sheet now belongs to a week (Demo Day is W11) */
     panelSheets: [],
   };
 
@@ -749,7 +729,7 @@ window.MOCK = (function () {
       implementing_agency: t.implementing_agency,
       region: t.region,
       week_no: DEMO_WEEK,
-      weeks_total: 12,
+      weeks_total: 11,
       members: p.members,
       outputs,
       sessions_held: [2, 3, 4, 5, 6, 7, 8].flatMap((w, i) => [
@@ -844,7 +824,7 @@ window.MOCK = (function () {
       },
       { n: 4, group: "Project profile", title: "Type of research", kind: "choice",
         guide: "Pre-commercialization — activities that bridge R&D and commercialization.",
-        week: 10, source: "Program Launch", status: "reviewed",
+        week: 9, source: "Program Launch", status: "reviewed",
         value: { precommercialization: true }
       },
       { n: 5, group: "Project profile", title: "R&D priority area, program and SDG", kind: "agenda",
@@ -862,17 +842,17 @@ window.MOCK = (function () {
          7.3 Objectives (General and Specific) — so it is filled part by part. */
       { n: 7, group: "The case", title: "Introduction — rationale, scientific basis, objectives", kind: "intro",
         guide: "Rationale, scientific framework, and general and specific objectives.",
-        week: 11, source: "FASTRAC Proposal Workshop", status: "locked", limit: 300,
+        week: 9, source: "FASTRAC Proposal Workshop", status: "locked", limit: 300,
         value: { rationale: "", framework: "", general: "", specific: "" }
       },
       { n: 8, group: "The case", title: "Review of literature & Prior Art", kind: "prose",
         guide: "State of the art, prior art search, patent novelty, and freedom-to-operate.",
-        week: 6, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
+        week: 7, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
         draft: `Prior art search with IPOPHL confirmed no blocking patents in the Philippines for ${t.short}'s specialized formulation and architecture. Prototype validation completed successfully in 2026.`
       },
       { n: 9, group: "The case", title: "Marketing and commercial viability", kind: "prose",
         guide: "Competitor matrix, production requirements, target distribution, sales forecast.",
-        week: 4, revisit: [7, 8], source: "Competitive Advantage", status: "draft",   /* comes back in go-to-market (W7) and selling (W8) */
+        week: 4, revisit: [6, 8], source: "Competitive Advantage", status: "draft",   /* comes back in go-to-market (W6) and pitching (W8) */
         draft: `Target beachhead market consists of industrial and municipal clients in ${t.region}. Competitive analysis indicates ${t.name} delivers 35% cost savings with domestic fabrication and immediate technical support.`
       },
       { n: 10, group: "Plan", title: "Methodology", kind: "prose",
@@ -882,15 +862,15 @@ window.MOCK = (function () {
       },
       { n: 11, group: "Plan", title: "Technology roadmap", kind: "prose",
         guide: "Milestones matching technology maturity to market validation.",
-        week: 10, source: "Technology Roadmapping", status: "locked"
+        week: 9, source: "Technology Roadmapping", status: "locked"
       },
       { n: 12, group: "Plan", title: "Expected outputs (6Ps)", kind: "prose",
         guide: "Publication, Patent, Product, People, Place/Partnership, Policy.",
-        week: 11, source: "FASTRAC Proposal Workshop", status: "locked"
+        week: 9, source: "FASTRAC Proposal Workshop", status: "locked"
       },
       { n: 13, group: "Plan", title: "Potential outcomes", kind: "prose",
         guide: "Long-term results delivered 3 years after grant conclusion.",
-        week: 7, source: "Business Model Validation", status: "submitted",
+        week: 6, source: "Business Model Validation", status: "submitted",
         draft: `Within three years: commercial deployment of ${t.short} across national facilities, generating sustained revenue, sustainable local manufacturing, and regional employment.`
       },
       { n: 14, group: "Plan", title: "Potential impacts (2Is)", kind: "prose",
@@ -904,12 +884,12 @@ window.MOCK = (function () {
       },
       { n: 16, group: "Plan", title: "Sustainability plan", kind: "prose",
         guide: "Post-grant commercial viability and revenue model.",
-        week: 6, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
+        week: 7, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
         draft: `Revenue generated via equipment sales and service maintenance agreements. Registration as an approved DOST spin-off under the Philippine Innovative Startup Act.`
       },
       { n: 17, group: "Compliance", title: "Gender and Development (GAD) score", kind: "prose",
         guide: "GAD checklist score and gender equality integrations.",
-        week: 9, source: "FASTRAC Proposal Workshop", status: "locked"
+        week: 8, source: "FASTRAC Proposal Workshop", status: "locked"
       },
       { n: 18, group: "Compliance", title: "Limitations of the project", kind: "prose",
         guide: "Constraints and boundary limits of the project.",
@@ -921,7 +901,7 @@ window.MOCK = (function () {
       },
       { n: 20, group: "Compliance", title: "Literature cited", kind: "prose",
         guide: "Full bibliography and technical citations.",
-        week: 11, source: "FASTRAC Proposal Workshop", status: "locked"
+        week: 9, source: "FASTRAC Proposal Workshop", status: "locked"
       },
       { n: 21, group: "Resources", title: "Personnel requirement", kind: "personnel",
         guide: "Team roles and percent time dedicated.",
@@ -934,7 +914,7 @@ window.MOCK = (function () {
       },
       { n: 22, group: "Resources", title: "Budget by implementing agency", kind: "budget",
         guide: "Personnel Services, MOOE, and Equipment Outlay per year.",
-        week: 6, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
+        week: 7, source: "Mid-Program Checkpoint: IP & Finance", status: "locked",
         value: {
           rows: [
             { label: "Year 1", ps: 1800000, mooe: 2100000, eo: 1500000 },
@@ -946,12 +926,12 @@ window.MOCK = (function () {
       },
       { n: 23, group: "Resources", title: "Other ongoing projects of the project leader", kind: "projects",
         guide: "Current active research grants handled by project leader.",
-        week: 9, source: "FASTRAC Proposal Workshop", status: "locked",
+        week: 8, source: "FASTRAC Proposal Workshop", status: "locked",
         value: { count: "", rows: [{ title: "", agency: "", role: "" }] }
       },
       { n: 24, group: "Attachments", title: "Other supporting documents", kind: "attachments",
         guide: "Counterpart letters, CVs, endorsement clearances.",
-        week: 11, source: "Collected through the cycle", status: "draft",
+        week: 9, source: "Collected through the cycle", status: "draft",
         attachments: [
           { label: "Detailed fund breakdown with counterpart commitment letters", have: true },
           { label: "Institution counterpart fund commitment (min 15%)", have: true },
@@ -969,14 +949,14 @@ window.MOCK = (function () {
       { n: 4,  title: "Market size", sub: "TAM, SAM, SOM for the Philippines", week: 2, source: "Output Presentation on Market Research", kind: "chart", status: "in", score: p.scores[1] },
       { n: 5,  title: "Value proposition", sub: "Measurable customer ROI and performance", week: 3, source: "From Understanding Use to Measured Value", kind: "statement", status: "in", score: p.scores[2] },
       { n: 6,  title: "Competitive advantage", sub: "VRIO and Competitive Profile Matrix", week: 4, source: "Competitive Advantage", kind: "table", status: "in", score: p.scores[3] },
-      { n: 7,  title: "Go-to-market", sub: "Distribution and customer acquisition plan", week: 7, source: "Go-to-Market & Lean Canvas", kind: "grid", status: "in", score: p.scores[4] },
+      { n: 7,  title: "Go-to-market", sub: "Distribution and customer acquisition plan", week: 6, source: "Go-to-Market & Lean Canvas", kind: "grid", status: "in", score: p.scores[4] },
       { n: 8,  title: "Validation evidence", sub: `Field trials and pilot testing in ${t.city}`, week: 5, source: "Business Model Validation", kind: "chart", status: "due" },
       { n: 9,  title: "Team and spin-off", sub: `${t.implementing_agency} commercialization team`, week: 1, source: "Program Launch: Team Formation", kind: "grid", status: "locked" },
-      { n: 10, title: "IP strategy", sub: "Patents, utility models and trade secrets", week: 6, source: "Mid-Program Checkpoint: IP & Finance", kind: "bullets", status: "locked" },
-      { n: 11, title: "Financial model", sub: "5-year projection, payback and unit economics", week: 6, source: "Mid-Program Checkpoint: IP & Finance", kind: "chart", status: "locked" },
-      { n: 12, title: "The ask", sub: "DOST FASTRAC funding request and milestones", week: 11, source: "FASTRAC Proposal Workshop", kind: "statement", status: "locked" },
-      { n: 13, title: "Technology roadmap", sub: "Scale-up timeline through 2030", week: 10, source: "Technology Roadmapping", kind: "timeline", status: "locked" },
-      { n: 14, title: "Summary and contact", sub: `Connect with ${t.name}`, week: 12, source: "Demo Day", kind: "title", status: "locked" }
+      { n: 10, title: "IP strategy", sub: "Patents, utility models and trade secrets", week: 7, source: "Mid-Program Checkpoint: IP & Finance", kind: "bullets", status: "locked" },
+      { n: 11, title: "Financial model", sub: "5-year projection, payback and unit economics", week: 7, source: "Mid-Program Checkpoint: IP & Finance", kind: "chart", status: "locked" },
+      { n: 12, title: "The ask", sub: "DOST FASTRAC funding request and milestones", week: 9, source: "FASTRAC Proposal Workshop", kind: "statement", status: "locked" },
+      { n: 13, title: "Technology roadmap", sub: "Scale-up timeline through 2030", week: 9, source: "Technology Roadmapping", kind: "timeline", status: "locked" },
+      { n: 14, title: "Summary and contact", sub: `Connect with ${t.name}`, week: 11, source: "Demo Day", kind: "title", status: "locked" }
     ];
 
     return {
@@ -984,8 +964,8 @@ window.MOCK = (function () {
       team_name: t.name,
       technology_title: t.technology_title,
       week_no: 9,
-      weeks_total: 12,
-      demo_day: "2027-02-18",
+      weeks_total: 11,
+      demo_day: "2027-02-04",
       form: synced(form),
       deck: synced(deck)
     };
