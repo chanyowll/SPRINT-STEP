@@ -989,7 +989,7 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
   const G = (M.groups || []).map(g => ({ id: g.id, name: String(g.name).replace(/\s*\(.*\)$/, ""), inst: g.abbr || g.short || "", region: g.region }));
   const PANELS = (M.faculty && M.faculty.panels) || [];
   const panelOf = id => (PANELS.find(p => p.teams.some(t => t.team_id === id)) || {}).letter || "";
-  /* STEP 2.5 runs by week number, W0–W12 (schedule-data.js) */
+  /* STEP 2.5 runs by week number, W0–W11 (schedule-data.js) */
   const SCH = window.STEP_SCHEDULE;
   const MODS = M.modules || [];
   const modOf = w => MODS.find(m => m.week_no === w) || { code: "", title: "" };
@@ -1849,7 +1849,7 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
   const teamName = id => (G.find(g => g.id === id) || {}).name || id;
   const teamInst = id => (G.find(g => g.id === id) || {}).inst || "";
   /* only weeks with a Saturday feedback session (or Demo Day) have panels */
-  const PB_WEEKS = WEEKS.filter(w => !SCH || (SCH.byWeek(w) && (SCH.byWeek(w).output || w === 12)));
+  const PB_WEEKS = WEEKS.filter(w => !SCH || (SCH.byWeek(w) && (SCH.byWeek(w).output || w === 11)));
   const pbStart = PB_WEEKS.find(w => w >= NOW) || PB_WEEKS[PB_WEEKS.length - 1];
   $("#pb-week").innerHTML = PB_WEEKS.map(w => `<option value="${w}" ${w === pbStart ? "selected" : ""}>Week ${w} · ${esc((SCH && SCH.byWeek(w).short) || modOf(w).title)}${w === NOW ? " (This Week)" : ""}</option>`).join("");
   pbWeek = pbStart;
