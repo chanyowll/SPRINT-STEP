@@ -2,7 +2,7 @@
    STEP Hub — the STEP 2.5 program schedule
 
    Taken from the "STEP 2.5 Master Timeline" (Trainer's Timeline sheet),
-   Updated Schedule: October 20, 2026 – February 12, 2027.
+   Updated Schedule: October 20, 2026 – February 5, 2027 (revised December 2026).
 
    Each week has a short name the program uses everywhere (title), and
    the topic exactly as the timeline words it (topic).
@@ -12,16 +12,15 @@
      W1   Two calendar weeks (Oct 26 – Nov 8): program launch on site
           (Thu–Fri Oct 29–30), site visits with mentors (Wed–Fri Nov 4–6)
           and the market mapping review (Sat Nov 7)
-     W2–W5, W7–W11  one topic a week: Tuesday learning session, Saturday
-          feedback session
+     W2–W5, W6, W8–W9  one topic a week: Tuesday learning session, Saturday
+          feedback session (W5's learning session is Wednesday Dec 9)
      W1.1 Market Research (Nov 9–15): learning session on the value proposition (Nov 10),
           market research presented to the panel (Nov 14)
      W2   Value Proposition (Nov 16–22): no learning session; feedback session Sat Nov 21
-     —    No sessions Feb 1–7: Week 11 runs Feb 8–14, right before Demo Day week
-     W6   Mid-Program Checkpoint on site (Thu–Fri Dec 17–18): IP and finance
-     —    Christmas break after Week 6, Dec 21 – Jan 3 (not counted as a week);
-          Week 7 resumes Tuesday Jan 5
-     W12  Demo Day (Thu Feb 18) and Graduation (Fri Feb 19), on site
+     —    Christmas break after Week 6, Dec 21 – Jan 3 (not counted as a week)
+     W7   Mid-Program Checkpoint on site (Thu–Fri Jan 7–8): IP and finance; review Sat Jan 9
+     W10  Pre-Demo Day (learning session Tue Jan 26)
+     W11  Demo Day (Thu Feb 4) and Graduation (Fri Feb 5), on site
 
    Every page reads the weeks, dates and topics from here, so a change
    to the schedule is made once, in this file.
@@ -238,7 +237,7 @@
       topic: "Business Model Validation, Market Validation, Industry Validation",
       review: "Business Model Validation Review", trainer: "Sir GQ",
       sessions: [
-        { date: "2026-12-08", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
+        { date: "2026-12-09", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
           title: "Business Model Validation, Market Validation, Industry Validation" },
         { date: "2026-12-12", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
           title: "Business Model Validation Review" },
@@ -266,44 +265,13 @@
     },
     {
       week: 6, code: "W6", starts: "2026-12-14", ends: "2026-12-20",
-      title: "Mid-Program Checkpoint: IP & Finance", short: "Mid-Program Checkpoint: IP & Finance", axis: "Checkpoint:\nIP & finance",
-      topic: "Mid-Program Checkpoint: Overview of IP and Basics of Patent, Prior Art Search, IP Strategy and Freedom to Operate, IP Clinic, Basics of Finance, Cost Estimates, Cost-Benefit and Break-Even Analysis, Discounted Cash Flow and ROI, Sensitivity Analysis, Five-Year Projection, Presentation of Outputs, Mixers with Investors and Industry Partners",
-      milestone: "Mid-Program Checkpoint", trainer: "Doc Jon (IP) · finance trainer to be announced",
-      sessions: [
-        { date: "2026-12-17", end: "2026-12-18", kind: "onsite", att: "OS", mode: "On site",
-          title: "Mid-Program Checkpoint: IP and Finance — Overview of IP and Basics of Patent, Prior Art Search, IP Strategy and Freedom to Operate, IP Clinic, Basics of Finance, Cost-Benefit and Break-Even Analysis, Discounted Cash Flow and ROI, Sensitivity Analysis, Five-Year Projection, Presentation of Outputs, Mixers with Investors and Industry Partners",
-          rail: "Mid-Program Checkpoint: IP & Finance" },
-      ],
-      output: false,
-      tagline: "Halfway: protect the technology, then put numbers behind it.",
-      brief: "Two days on site. The first half is intellectual property — what a patent protects, searching the prior art around your core technology, an IP strategy that keeps your freedom to operate, and an IP clinic with the AIPO team. The second half is finance — fixed, variable and investment costs, cost-benefit and break-even, discounted cash flow and ROI, sensitivity, and a five-year projection as the sustainability plan. Teams present their outputs before leaving, and a mixer with investors and industry partners closes the checkpoint.",
-      able: [
-        "Explain what your patent would protect and what the prior art search found",
-        "Outline an IP strategy that keeps your freedom to operate",
-        "Build a first cost estimate, break-even and five-year projection for the venture",
-      ],
-      produce: "Your IP strategy and first financial projection, presented on site at the checkpoint.",
-      game: {
-        title: "Plan the IP strategy",
-        prompt: "From invention to an IP plan. Drag the cards into order.",
-        steps: [
-          { order: 1, label: "Identify what is new", why: "The features that make the technology different." },
-          { order: 2, label: "Search the prior art", why: "Check what is already patented or published." },
-          { order: 3, label: "Choose the protection", why: "Patent, utility model, design or trade secret." },
-          { order: 4, label: "File before you disclose", why: "Protect it before the pitch goes public." },
-          { order: 5, label: "Decide how the IP will be used", why: "License it, or build the spin-off on it." },
-        ],
-      },
-    },
-    {
-      week: 7, code: "W7", starts: "2027-01-04", ends: "2027-01-10",
       title: "Go-to-Market & Lean Canvas", short: "Go-to-Market & Lean Canvas", axis: "Go-to-market\n& Lean Canvas",
       topic: "Go-To-Market Plan & Lean Canvas",
       review: "Presentation of Outputs: Go-to-Market Plan and Lean Canvas", trainer: "Sir GQ",
       sessions: [
-        { date: "2027-01-05", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
+        { date: "2026-12-15", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
           title: "Go-To-Market Plan & Lean Canvas" },
-        { date: "2027-01-09", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
+        { date: "2026-12-19", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
           title: "Presentation of Outputs: Go-to-Market Plan and Lean Canvas" },
       ],
       output: true,
@@ -328,46 +296,47 @@
       },
     },
     {
-      week: 8, code: "W8", starts: "2027-01-11", ends: "2027-01-17",
-      title: "Selling Skills", short: "Selling Skills", axis: "Selling\nskills",
-      topic: "Selling Skill",
-      review: "Presentation of Outputs: Selling", trainer: "Sir GQ",
+      week: 7, code: "W7", starts: "2027-01-04", ends: "2027-01-10",
+      title: "Mid-Program Checkpoint: IP & Finance", short: "Mid-Program Checkpoint: IP & Finance", axis: "Checkpoint:\nIP & finance",
+      topic: "Mid-Program Checkpoint: Overview of IP and Basics of Patent, Prior Art Search, IP Strategy and Freedom to Operate, IP Clinic, Basics of Finance, Cost Estimates, Cost-Benefit and Break-Even Analysis, Discounted Cash Flow and ROI, Sensitivity Analysis, Five-Year Projection, Presentation of Outputs, Mixers with Investors and Industry Partners",
+      milestone: "Mid-Program Checkpoint", trainer: "Doc Jon (IP) · finance trainer to be announced",
       sessions: [
-        { date: "2027-01-12", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
-          title: "Selling Skill" },
-        { date: "2027-01-16", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
-          title: "Presentation of Outputs: Selling" },
+        { date: "2027-01-07", end: "2027-01-08", kind: "onsite", att: "OS", mode: "On site",
+          title: "Mid-Program Checkpoint: IP and Finance — Overview of IP and Basics of Patent, Prior Art Search, IP Strategy and Freedom to Operate, IP Clinic, Basics of Finance, Cost-Benefit and Break-Even Analysis, Discounted Cash Flow and ROI, Sensitivity Analysis, Five-Year Projection, Presentation of Outputs, Mixers with Investors and Industry Partners",
+          rail: "Mid-Program Checkpoint: IP & Finance" },
+        { date: "2027-01-09", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
+          title: "Mid-Program Checkpoint Review: IP and Finance" },
       ],
-      output: true,
-      tagline: "Turn the value proposition into a conversation a customer says yes to.",
-      brief: "This week is about the sales conversation itself: how to open with the customer's problem, ask and listen before you present, show the value in the customer's own numbers, handle the objections you will certainly hear, and ask for a next step. Teams practise it on a real target customer.",
+      output: false,
+      tagline: "Halfway: protect the technology, then put numbers behind it.",
+      brief: "Two days on site. The first half is intellectual property — what a patent protects, searching the prior art around your core technology, an IP strategy that keeps your freedom to operate, and an IP clinic with the AIPO team. The second half is finance — fixed, variable and investment costs, cost-benefit and break-even, discounted cash flow and ROI, sensitivity, and a five-year projection as the sustainability plan. Teams present their outputs before leaving, and a mixer with investors and industry partners closes the checkpoint.",
       able: [
-        "Structure a sales conversation from the customer's problem to a next step",
-        "Answer the three objections your target customer is most likely to raise",
-        "Ask for a concrete next step — a trial, a visit, a letter of intent",
+        "Explain what your patent would protect and what the prior art search found",
+        "Outline an IP strategy that keeps your freedom to operate",
+        "Build a first cost estimate, break-even and five-year projection for the venture",
       ],
-      produce: "A five-minute recorded sales conversation with one target customer, with your objection-handling notes.",
+      produce: "Your IP strategy and first financial projection, presented on site at the checkpoint.",
       game: {
-        title: "Run the sales conversation",
-        prompt: "One customer conversation, start to finish. Drag the cards into order.",
+        title: "Plan the IP strategy",
+        prompt: "From invention to an IP plan. Drag the cards into order.",
         steps: [
-          { order: 1, label: "Open with the customer's problem", why: "Their pain, not your technology." },
-          { order: 2, label: "Ask and listen", why: "Find out how they handle it today and what it costs them." },
-          { order: 3, label: "Show the value in their numbers", why: "The quantified value proposition, in terms they can check." },
-          { order: 4, label: "Handle the objection", why: "Price, risk, switching — answer it, do not argue with it." },
-          { order: 5, label: "Ask for the next step", why: "A trial, a visit or a letter of intent, with a date." },
+          { order: 1, label: "Identify what is new", why: "The features that make the technology different." },
+          { order: 2, label: "Search the prior art", why: "Check what is already patented or published." },
+          { order: 3, label: "Choose the protection", why: "Patent, utility model, design or trade secret." },
+          { order: 4, label: "File before you disclose", why: "Protect it before the pitch goes public." },
+          { order: 5, label: "Decide how the IP will be used", why: "License it, or build the spin-off on it." },
         ],
       },
     },
     {
-      week: 9, code: "W9", starts: "2027-01-18", ends: "2027-01-24",
+      week: 8, code: "W8", starts: "2027-01-11", ends: "2027-01-17",
       title: "Pitching Skills", short: "Pitching Skills", axis: "Pitching\nskills",
       topic: "Pitching Skill",
       review: "Presentation of Outputs: Pitch", trainer: "Sir Dom",
       sessions: [
-        { date: "2027-01-19", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
+        { date: "2027-01-12", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
           title: "Pitching Skill" },
-        { date: "2027-01-23", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
+        { date: "2027-01-16", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
           title: "Presentation of Outputs: Pitch" },
       ],
       output: true,
@@ -392,25 +361,26 @@
       },
     },
     {
-      week: 10, code: "W10", starts: "2027-01-25", ends: "2027-01-31",
-      title: "Technology Roadmapping", short: "Technology Roadmapping", axis: "Technology\nroadmapping",
-      topic: "Technology Roadmapping",
-      review: "Presentation of Outputs: Technology Roadmap", trainer: "Sir Benjie",
+      week: 9, code: "W9", starts: "2027-01-18", ends: "2027-01-24",
+      title: "Technology Roadmapping & FASTRAC Proposal Drafting", short: "Technology Roadmapping & FASTRAC Proposal Drafting", axis: "Roadmap &\nFASTRAC draft",
+      topic: "Technology Roadmapping and FASTRAC Proposal Drafting",
+      review: "Presentation of Outputs: Technology Roadmap and FASTRAC Proposal Draft", trainer: "Sir Benjie · Sir Steve",
       sessions: [
-        { date: "2027-01-26", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
-          title: "Technology Roadmapping" },
-        { date: "2027-01-30", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
-          title: "Presentation of Outputs: Technology Roadmap" },
+        { date: "2027-01-19", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
+          title: "Technology Roadmapping and FASTRAC Proposal Drafting" },
+        { date: "2027-01-23", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
+          title: "Presentation of Outputs: Technology Roadmap and FASTRAC Proposal Draft" },
       ],
       output: true,
       tagline: "Lay out how the technology gets from today's prototype to a product in the market.",
-      brief: "A roadmap for the technology itself: where it is now on the readiness scale, where the market needs it to be, and the milestones in between — each with its timing, cost, risks and the person responsible. This is the plan the FASTRAC proposal and the Demo Day pitch are built on.",
+      brief: "A roadmap for the technology itself: where it is now on the readiness scale, where the market needs it to be, and the milestones in between — each with its timing, cost, risks and the person responsible. The same week, teams start drafting the DOST FASTRAC proposal from their earlier outputs, so the roadmap and the proposal agree. This is the plan the Demo Day pitch is built on.",
       able: [
         "State your technology's readiness level now and the level the market needs",
         "Set the milestones in between, with timing and cost for each",
         "Name the risks on the way and who owns them",
+        "Draft the FASTRAC proposal sections from your earlier outputs",
       ],
-      produce: "Your technology roadmap: milestones from prototype to market, with timing, cost and the people responsible — plus the five-minute video.",
+      produce: "Your technology roadmap (milestones from prototype to market, with timing, cost and the people responsible) and a first draft of your FASTRAC proposal — plus the five-minute video.",
       game: {
         title: "Build the roadmap",
         prompt: "From today's prototype to a product in the market. Drag the cards into order.",
@@ -424,48 +394,44 @@
       },
     },
     {
-      week: 11, code: "W11", starts: "2027-02-08", ends: "2027-02-14",
-      title: "FASTRAC Proposal", short: "FASTRAC Proposal", axis: "FASTRAC\nproposal",
-      topic: "FASTRAC Proposal Workshop",
-      review: "Presentation of Outputs: FASTRAC Proposal", trainer: "Sir Steve",
+      week: 10, code: "W10", starts: "2027-01-25", ends: "2027-01-31",
+      title: "Pre-Demo Day", short: "Pre-Demo Day", axis: "Pre-Demo\nDay",
+      topic: "Pre-Demo Day",
+      trainer: "STEP team",
       sessions: [
-        { date: "2027-02-01", end: "2027-02-07", kind: "holiday", mode: "No session",
-          title: "No Session — break week; Week 11 begins with the learning session on Tuesday, February 9" },
-        { date: "2027-02-09", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
-          title: "FASTRAC Proposal Workshop" },
-        { date: "2027-02-13", kind: "feedback", att: "FB", mode: "Online", time: FB_TIME,
-          title: "Presentation of Outputs: FASTRAC Proposal" },
+        { date: "2027-01-26", kind: "learning", att: "LS", mode: "Online", time: LS_TIME,
+          title: "Pre-Demo Day" },
       ],
-      output: true,
-      tagline: "Turn twelve weeks of work into a DOST FASTRAC proposal.",
-      brief: "A workshop on the DOST FASTRAC proposal: what each item of the form asks for, which of your earlier outputs answers it — the market research and value proposition, the competitive analysis, the validated model, the IP strategy, the financials, the roadmap — and how to write the budget and the plan so a reviewer can follow them. Teams leave with a complete first draft on My Team's Capstone.",
+      output: false,
+      tagline: "Get the pitch, the roadmap and the FASTRAC capsule ready for the stage.",
+      brief: "The last working week before Demo Day. Teams use the learning session to prepare for the day itself: the final pitch, the technology roadmap and the FASTRAC capsule, with a rehearsal slot for each team.",
       able: [
-        "Know what every item of the FASTRAC form asks for",
-        "Fill the case and the plan from the outputs of the earlier weeks",
-        "Write a budget and a milestone plan a reviewer can follow",
+        "Run your final pitch to time",
+        "Show a technology roadmap you can defend",
+        "Have the FASTRAC capsule ready to submit",
       ],
-      produce: "A complete first draft of your FASTRAC proposal on My Team's Capstone, ready to become the capsule for Demo Day — plus the five-minute video.",
+      produce: "A rehearsed final pitch, your technology roadmap and your FASTRAC capsule, ready for Demo Day.",
       game: {
-        title: "Fill the FASTRAC form in order",
-        prompt: "The proposal, section by section. Drag the cards into the order you would fill them.",
+        title: "Get ready for Demo Day",
+        prompt: "The days before the stage. Drag the cards into the order they happen.",
         steps: [
-          { order: 1, label: "Project profile", why: "Title, agency, site, type of research — the facts first." },
-          { order: 2, label: "The case", why: "Summary, rationale, objectives and the prior art." },
-          { order: 3, label: "Market and commercial viability", why: "Target market, competition, channels and the sales forecast." },
-          { order: 4, label: "The plan", why: "Methodology, technology roadmap, outputs and outcomes." },
-          { order: 5, label: "Resources and budget", why: "People, equipment and the money, by year." },
+          { order: 1, label: "Finish the FASTRAC capsule", why: "The proposal goes in before you present, not after." },
+          { order: 2, label: "Fix the deck", why: "One story, problem to ask." },
+          { order: 3, label: "Rehearse with your mentor", why: "The pitch is timed and the questions are rehearsed." },
+          { order: 4, label: "Set up and test the demo", why: "Whatever can fail on stage is tested off it." },
+          { order: 5, label: "Rest", why: "A team that is calm answers better." },
         ],
       },
     },
     {
-      week: 12, code: "W12", starts: "2027-02-15", ends: "2027-02-21",
+      week: 11, code: "W11", starts: "2027-02-01", ends: "2027-02-07",
       title: "Demo Day", short: "Demo Day", axis: "Demo\nDay",
       topic: "Demo Day and Graduation",
       milestone: "Demo Day / Graduation",
       sessions: [
-        { date: "2027-02-18", kind: "onsite", att: "DD", mode: "On site",
+        { date: "2027-02-04", kind: "onsite", att: "DD", mode: "On site",
           title: "Demo Day — Final Presentations" },
-        { date: "2027-02-19", kind: "onsite", att: "GR", mode: "On site",
+        { date: "2027-02-05", kind: "onsite", att: "GR", mode: "On site",
           title: "Graduation Ceremony and Ecosystem Networking, Mixers with Investors" },
       ],
       output: false,
@@ -504,11 +470,11 @@
   const simulation = SIM_ON ? { active: SIM_ACTIVE, week: SIM_WEEKS.find(w => w.sim === SIM_ACTIVE).week,
                                 weeks: SIM_WEEKS.map(w => w.week) } : null;
 
-  const BREAK = { starts: "2026-12-21", ends: "2027-01-03", resumes: "2027-01-05" };
+  const BREAK = { starts: "2026-12-21", ends: "2027-01-03", resumes: "2027-01-07" };
   const cohort = {
     code: "STEP2.5", name: "STEP 2.5", timezone: "Asia/Manila",
-    starts_on: "2026-10-20", ends_on: "2027-02-19", weeks_total: 12,
-    source: "STEP 2.5 Master Timeline — Trainer's Timeline, Updated Schedule: October 20, 2026 – February 12, 2027, moved one week later from Week 3 (no sessions Nov 16–22)",
+    starts_on: "2026-10-20", ends_on: "2027-02-05", weeks_total: 11,
+    source: "STEP 2.5 Master Timeline — Trainer's Timeline, Updated Schedule: October 20, 2026 – February 5, 2027 (revised December 2026: Weeks renumbered in date order, Demo Day Feb 4, Graduation Feb 5)",
   };
 
   /* ---------- dates ---------- */
