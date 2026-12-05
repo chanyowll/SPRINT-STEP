@@ -663,7 +663,7 @@ document.getElementById("fa-spec").innerHTML = `
     <div class="r"><dt>Trainers</dt><dd><b>${F.trainers.length}</b><em>across the tracks</em></dd></div>
     <div class="r"><dt>Mentors</dt><dd><b>${F.mentors.length}</b><em>one per team</em></dd></div>
     <div class="r"><dt>Panels</dt><dd><b>${F.panels.length}</b><em>running in parallel</em></dd></div>
-    <div class="r"><dt>Weeks</dt><dd><b>${F.sessions.filter(s => !s.sim).length}</b><em>W0 to W12</em></dd></div>
+    <div class="r"><dt>Weeks</dt><dd><b>${F.sessions.filter(s => !s.sim).length}</b><em>W0 to W11</em></dd></div>
   </dl>`;
 
 /* ---------- view switch (driven by nav dropdown, no toggle bar) ---------- */
@@ -1859,7 +1859,7 @@ function initials(n) {
    sheet submitted without clearing anything. */
 (function () {
   /* Every session with panel criteria, whatever week the cycle is in, plus
-     Demo Day (Week 12) — in calendar order. */
+     Demo Day (Week 11) — in calendar order. */
   const scored = F.sessions.filter(s => s.assess.length)
     .concat(F.panelSheets || [])
     .map((s, i) => ({ s, i }))
