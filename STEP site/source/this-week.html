@@ -388,7 +388,7 @@ const daysAway = iso => {
     let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 120); });
   })();
   document.getElementById("wk-tp-tagline").textContent = T.tagline;
-  /* the big mark behind the week bar: the week number, W0–W12 */
+  /* the big mark behind the week bar: the week number, W0–W11 */
   const SCw = window.STEP_SCHEDULE;
   document.getElementById("wk-split").setAttribute("data-code", SCw && SCw.isSim && SCw.isSim(W.week_no) ? SCw.tag(W.week_no) : "W" + W.week_no);
   document.getElementById("tp-eyebrow").textContent = "Week " + W.week_no + " · what this week is about";
@@ -1038,8 +1038,9 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   const kb = n => !n ? "" : n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
   const ext = n => (String(n || "file").split(".").pop() || "FILE").toUpperCase().slice(0, 4);
   const NOOUT = { 0: "Orientation week: nothing to hand in yet. Make sure everyone on the team can sign in to STEP Hub.",
-                  6: "No weekly upload this week: your team presents its outputs on site at the Mid-Program Checkpoint.",
-                  12: "Demo Day week: your final presentation, technology roadmap and FASTRAC capsule are presented on site." };
+                  7: "No weekly upload this week: your team presents its outputs on site at the Mid-Program Checkpoint, with a review on Saturday.",
+                  10: "Pre-Demo Day week: nothing new to hand in. Rehearse your pitch and get the technology roadmap and FASTRAC capsule ready.",
+                  11: "Demo Day week: your final presentation, technology roadmap and FASTRAC capsule are presented on site." };
   /* posted instructions: blank lines make paragraphs, lines starting with - or • become a list; numbered lines keep their typed number even when separated by blank lines */
   function fmt(text) {
     return String(text).trim().split(/\n\s*\n/).map(block => {
