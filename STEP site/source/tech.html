@@ -159,6 +159,11 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
 .add-row td { background: #fbfcfe; }
 .dv-tabs { margin-bottom: 14px; flex-wrap: wrap; }
 .dv-table td { vertical-align: middle; }
+.rk-rank { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 99px; font-weight: 700; font-size: 13px; background: var(--rule-2); color: var(--ink-2); }
+.rk-rank.r1 { background: #f6d77a; color: #5a4300; } .rk-rank.r2 { background: #dfe4ea; color: #38434f; } .rk-rank.r3 { background: #ecc29a; color: #5b3414; }
+.rk-sub { display: block; color: var(--ink-3); font-size: 11.5px; }
+.rk-w { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+.rk-w b { font-weight: 700; color: var(--ink); }
 .dv-table .sccell b { display: block; font-size: 15px; font-weight: 700; }
 .dv-table .sccell small { display: block; color: var(--ink-3); font-size: 11.5px; white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; margin-left: auto; }
 .dv-table .sccell em { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--ink-3); background: var(--rule-2); border-radius: 99px; padding: 0 6px; margin-top: 2px; }
@@ -608,6 +613,7 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
       <button data-s="objectives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Objectives and Tasks</button>
       <button data-s="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>Accomplishment reports</button>
       <button data-s="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Team data</button>
+      <button data-s="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>Team ranking</button>
     </nav>
     <div class="side-foot">
       <button type="button" class="push-all" id="push-all" title="Every open STEP Hub page reloads by itself at the next quiet moment, so everyone sees the latest version and content">
@@ -938,6 +944,24 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
         </div>
       </section>
 
+      <!-- ===================== 8. Team ranking ===================== -->
+      <section class="sec" data-sec="ranking" hidden>
+        <div class="sec-head">
+          <div><h1>Team ranking</h1><p>All teams ranked across every week, on three measures and an overall score: the panel scores, attendance at the required sessions, and the FASTRAC proposal.</p></div>
+          <div class="acts"><button class="btn" id="rk-refresh">Refresh</button><button class="btn" id="rk-csv">Download CSV</button></div>
+        </div>
+        <div class="seg dv-tabs" id="rk-view" role="group" aria-label="Ranking to show">
+          <button aria-pressed="true" data-v="overall">Overall</button><button aria-pressed="false" data-v="panel">Panel scores</button><button aria-pressed="false" data-v="att">Attendance</button><button aria-pressed="false" data-v="fast">FASTRAC proposal</button>
+        </div>
+        <div class="rk-w" id="rk-weights"></div>
+        <div class="stats" id="rk-stats"></div>
+        <div class="card">
+          <header><h2 id="rk-title">Overall ranking</h2><span class="sub" id="rk-sub"></span></header>
+          <div class="scroll"><table class="t dv-table" id="rk-table"><thead id="rk-head"></thead><tbody id="rk-body"></tbody></table></div>
+          <div class="foot"><span class="note" id="rk-foot"></span></div>
+        </div>
+      </section>
+
     </div>
   </div>
 </div>
@@ -1023,7 +1047,7 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
   decide();
 
   /* ---------------- shell ---------------- */
-  const TITLES = { attendance: "Attendance", recordings: "Session recordings", panels: "Panels", announcements: "Announcements", games: "Games", articles: "Articles", directory: "Directory", data: "Team data", reports: "Accomplishment reports" };
+  const TITLES = { attendance: "Attendance", recordings: "Session recordings", panels: "Panels", announcements: "Announcements", games: "Games", articles: "Articles", directory: "Directory", data: "Team data", ranking: "Team ranking", reports: "Accomplishment reports" };
   function show(s) {
     if (!TITLES[s]) s = "attendance";
     $$(".sec").forEach(el => el.hidden = el.dataset.sec !== s);
@@ -3030,6 +3054,7 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
   };
 
   function renderData() {
+    if (window.__rkReady) rankRender();
     $("#d-sess-f").hidden = DV !== "scores";
     $("#d-week-f").hidden = DV === "scores" || DV === "fastrac" || DV === "outputs";
     $("#o-mode").hidden = true; $("#o-weeks").hidden = true; $("#d-table").classList.remove("o-all");
@@ -3065,6 +3090,141 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
   renderData();
+  /* =====================================================================
+     Team ranking: every team ranked on three measures, then overall.
+     Uses the same records as Team data (D), across all weeks.
+       Panel scores      60%  average of each session's panel average, on the 1.00–4.00 rubric
+       Attendance        20%  members present at the required sessions (orientation, learning,
+                              on-site, feedback, Demo Day, graduation); mentoring is not counted
+       FASTRAC proposal  20%  items submitted on the team's Capstone page, out of all items
+     A team with no score yet on a measure is ranked on the measures it has: the
+     weights of the others are scaled up to 100 and the row is marked Partial.
+     ===================================================================== */
+  const RK_W = { panel: 60, att: 20, fast: 20 };
+  let RK = "overall", RKD = [];
+  const RK_REQ = ["OR", "LS", "OS", "FB", "DD", "GR"];
+  /* standard ranking: equal values share a rank (1, 2, 2, 4); higher is better */
+  function rkRanks(rows, val, tie) {
+    const list = rows.filter(r => val(r) != null).sort((a, b) => (val(b) - val(a)) || (tie ? tie(a, b) : 0));
+    const out = new Map(); let prev = null, rank = 0;
+    list.forEach((r, i) => {
+      const same = prev && val(r) === val(prev) && !(tie && tie(prev, r));
+      if (!same) rank = i + 1;
+      out.set(r.g.id, rank); prev = r;
+    });
+    return out;
+  }
+  function rkBuild() {
+    const N = FORM_META.length || 24;
+    const sessions = SESS.filter(s => D.sheets.some(x => x.session_code === s.code && scoredSheet(x)));
+    const attWeeks = [...new Set(D.att.filter(a => RK_REQ.includes(sesKey(a.session_code))).map(a => wkOfCode(a.session_code)))].sort((a, b) => a - b);
+    const rows = G.map(g => {
+      const per = sessions.map(s => ({ s, r: sessionScore(g.id, s.code) }));
+      const got = per.filter(x => x.r);
+      const panel = got.length ? mean(got.map(x => x.r.avg)) : null;
+      const reqRows = D.att.filter(a => a.team_id === g.id && RK_REQ.includes(sesKey(a.session_code)));
+      const went = reqRows.filter(a => a.status ? a.status !== "absent" : a.present).length;
+      const att = reqRows.length ? went / reqRows.length * 100 : null;
+      const attWk = attWeeks.map(w => {
+        const rs = reqRows.filter(a => wkOfCode(a.session_code) === w), n = rs.filter(a => a.status ? a.status !== "absent" : a.present).length;
+        return rs.length ? Math.round(n / rs.length * 100) : null;
+      });
+      const cp = capOf(g.id);
+      const fast = cp.sub / N * 100;
+      const parts = { panel: panel != null ? panel / 4 * 100 : null, att, fast: cp.sub || cp.draft || (D.cap.items || []).length ? fast : null };
+      const used = Object.keys(RK_W).filter(k => parts[k] != null), wsum = used.reduce((n, k) => n + RK_W[k], 0);
+      const overall = wsum ? used.reduce((n, k) => n + parts[k] * RK_W[k], 0) / wsum : null;
+      return { g, per, panel, att, attWk, went, marked: reqRows.length, cp, fast: parts.fast, overall, partial: used.length < 3 && used.length > 0, parts };
+    });
+    const lastAt = r => r.cp.last ? new Date(r.cp.last).getTime() : Infinity;
+    const R = {
+      panel: rkRanks(rows, r => r.panel),
+      att: rkRanks(rows, r => r.att),
+      /* equal completion: the team that finished earlier ranks higher */
+      fast: rkRanks(rows, r => r.fast, (a, b) => lastAt(a) - lastAt(b)),
+      overall: rkRanks(rows, r => r.overall),
+    };
+    return { rows, sessions, attWeeks, R, N };
+  }
+  const rkBadge = n => n == null ? '<span class="note">—</span>' : `<span class="rk-rank${n <= 3 ? " r" + n : ""}">${n}</span>`;
+  const rkTeam = g => `<td><b style="font-weight:650">${esc(g.name)}</b><div class="note">${esc(g.inst)}${g.region ? " · " + esc(g.region) : ""}</div></td>`;
+  const f1 = v => v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1);
+  function rankRender() {
+    const el = $("#rk-body"); if (!el) return;
+    $("#rk-weights").innerHTML = `<span>Overall = </span><span><b>${RK_W.panel}%</b> panel scores</span><span><b>${RK_W.att}%</b> attendance</span><span><b>${RK_W.fast}%</b> FASTRAC proposal</span>`;
+    if (!D) {
+      $("#rk-head").innerHTML = ""; $("#rk-stats").innerHTML = ""; RKD = [];
+      el.innerHTML = `<tr><td class="note">${dLive() ? "Loading the ranking…" : "Sign in with a STEP team account to see the real figures."}</td></tr>`;
+      $("#rk-foot").textContent = ""; return;
+    }
+    const B = rkBuild(), rows = B.rows;
+    $$("#rk-view button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === RK));
+    const sorted = key => rows.slice().sort((a, b) => ((B.R[key].get(a.g.id) || 999) - (B.R[key].get(b.g.id) || 999)) || a.g.name.localeCompare(b.g.name));
+    let head, body, csv, title, sub, foot, stats;
+    if (RK === "overall") {
+      const list = sorted("overall");
+      head = ["Rank", "Team", "Overall score", "Panel scores", "Attendance", "FASTRAC proposal"];
+      body = list.map(r => `<tr><td>${rkBadge(B.R.overall.get(r.g.id))}</td>${rkTeam(r.g)}
+        <td class="num"><b style="font-weight:700">${f1(r.overall)}</b> <span class="note">/ 100</span>${r.partial ? '<span class="rk-sub">Partial: not every measure has a result yet</span>' : ""}</td>
+        <td>${rkBadge(B.R.panel.get(r.g.id))} <span class="note">${r.panel != null ? fx(r.panel) + " / 4" : "No scores yet"}</span></td>
+        <td>${rkBadge(B.R.att.get(r.g.id))} <span class="note">${r.att != null ? Math.round(r.att) + "%" : "Not taken yet"}</span></td>
+        <td>${rkBadge(B.R.fast.get(r.g.id))} <span class="note">${r.cp.sub} / ${B.N} items</span></td></tr>`).join("");
+      csv = [["Rank", "Team", "Overall score (out of 100)", "Panel rank", "Panel average (of 4)", "Attendance rank", "Attendance %", "FASTRAC rank", "FASTRAC items submitted", "Partial"]]
+        .concat(list.map(r => [B.R.overall.get(r.g.id) || "", r.g.name, r.overall != null ? f1(r.overall) : "", B.R.panel.get(r.g.id) || "", r.panel != null ? fx(r.panel) : "",
+          B.R.att.get(r.g.id) || "", r.att != null ? Math.round(r.att) : "", B.R.fast.get(r.g.id) || "", r.cp.sub + "/" + B.N, r.partial ? "Yes" : ""]));
+      title = "Overall ranking"; sub = "Panel scores " + RK_W.panel + "% · attendance " + RK_W.att + "% · FASTRAC proposal " + RK_W.fast + "%";
+      foot = "Each measure is turned into a score out of 100 (panel average ÷ 4, attendance %, FASTRAC items ÷ all items) and combined with the weights above. A team with no result yet on a measure is ranked on the others, marked Partial.";
+      const top = list[0];
+      stats = dStat(top && top.overall != null ? esc(top.g.name) : "—", "ranked first overall") + dStat(rows.filter(r => r.overall != null).length + " / " + rows.length, "teams with a score")
+        + dStat(rows.filter(r => r.overall != null).length ? f1(mean(rows.filter(r => r.overall != null).map(r => r.overall))) : "—", "average overall score");
+    } else if (RK === "panel") {
+      const list = sorted("panel");
+      head = ["Rank", "Team"].concat(B.sessions.map(s => "W" + s.week + (s.tag ? " " + s.tag : ""))).concat(["Average"]);
+      body = list.map(r => `<tr><td>${rkBadge(B.R.panel.get(r.g.id))}</td>${rkTeam(r.g)}${r.per.map(x => `<td class="num">${x.r ? fx(x.r.avg) : '<span class="note">—</span>'}</td>`).join("")}
+        <td class="num">${r.panel != null ? `<b style="font-weight:700">${fx(r.panel)}</b>` : '<span class="note">No scores yet</span>'}</td></tr>`).join("");
+      csv = [head].concat(list.map(r => [B.R.panel.get(r.g.id) || "", r.g.name].concat(r.per.map(x => x.r ? fx(x.r.avg) : "")).concat([r.panel != null ? fx(r.panel) : ""])));
+      title = "Panel scores · all weeks"; sub = "Average of each week's panel average, on the 1.00–4.00 rubric";
+      foot = "A week's figure is the average of the panelists' sheets for that team, drafts included, as on Team data. The final average counts every week the team has a score in equally.";
+      const sc = rows.filter(r => r.panel != null);
+      stats = dStat(sc.length ? fx(mean(sc.map(r => r.panel))) : "—", "average panel score") + dStat(sc.length ? fx(Math.max(...sc.map(r => r.panel))) : "—", "highest team average") + dStat(B.sessions.length, "weeks scored");
+    } else if (RK === "att") {
+      const list = sorted("att");
+      head = ["Rank", "Team"].concat(B.attWeeks.map(w => "W" + w)).concat(["Attended", "Overall"]);
+      body = list.map(r => `<tr><td>${rkBadge(B.R.att.get(r.g.id))}</td>${rkTeam(r.g)}${r.attWk.map(v => `<td class="num">${v == null ? '<span class="note">—</span>' : v + "%"}</td>`).join("")}
+        <td class="num">${r.marked ? r.went + " / " + r.marked : "—"}</td>
+        <td>${r.att != null ? cellbar(r.att, tone(r.att, 90, 80), Math.round(r.att) + "%") : '<span class="note">Not taken yet</span>'}</td></tr>`).join("");
+      csv = [head.slice(0, -2).concat(["Present", "Marked", "Attendance %"])].concat(list.map(r => [B.R.att.get(r.g.id) || "", r.g.name].concat(r.attWk.map(v => v == null ? "" : v + "%")).concat([r.went, r.marked, r.att != null ? Math.round(r.att) + "%" : ""])));
+      title = "Attendance · all weeks"; sub = "Required sessions only: orientation, learning, on-site, feedback, Demo Day and graduation";
+      foot = "Members present (on time or late) out of the members marked, across the required sessions. Mentoring sessions are not counted.";
+      const w = rows.filter(r => r.att != null);
+      stats = dStat(w.length ? Math.round(mean(w.map(r => r.att))) + "%" : "—", "average attendance") + dStat(w.filter(r => r.att >= 90).length + " / " + rows.length, "teams at 90% or more") + dStat(B.attWeeks.length, "weeks recorded");
+    } else {
+      const list = sorted("fast"), N = B.N;
+      head = ["Rank", "Team", "Submitted", "Draft", "Not started", "Last edit"];
+      body = list.map(r => `<tr><td>${rkBadge(B.R.fast.get(r.g.id))}</td>${rkTeam(r.g)}
+        <td>${cellbar(r.cp.sub / N * 100, r.cp.sub === N ? "ok" : "", r.cp.sub + "/" + N)}</td>
+        <td class="num">${r.cp.draft}</td><td class="num">${r.cp.none}</td><td class="note">${dWhen(r.cp.last)}</td></tr>`).join("");
+      csv = [["Rank", "Team", "Submitted", "Draft", "Not started", "Last edit"]].concat(list.map(r => [B.R.fast.get(r.g.id) || "", r.g.name, r.cp.sub, r.cp.draft, r.cp.none, r.cp.last || ""]));
+      title = "FASTRAC proposal"; sub = "Items submitted on each team's Capstone page, out of " + N;
+      foot = "Ranked by items submitted. When two teams have submitted the same number, the team that last edited earlier ranks higher.";
+      stats = dStat((mean(rows.map(r => r.cp.sub)) || 0).toFixed(1) + " / " + N, "items submitted, average") + dStat(rows.filter(r => r.cp.sub === N).length, "proposals complete") + dStat(rows.filter(r => r.cp.sub > 0).length + " / " + rows.length, "teams that have submitted something");
+    }
+    const numCols = RK === "overall" ? [2] : RK === "panel" ? head.map((_, i) => i).filter(i => i >= 2) : RK === "att" ? head.map((_, i) => i).filter(i => i >= 2 && i < head.length - 1) : [3, 4];
+    $("#rk-head").innerHTML = "<tr>" + head.map((h, i) => `<th${numCols.includes(i) ? ' class="num"' : ""}>${esc(h)}</th>`).join("") + "</tr>";
+    el.innerHTML = body; RKD = csv;
+    $("#rk-title").textContent = title; $("#rk-sub").textContent = sub; $("#rk-foot").textContent = foot; $("#rk-stats").innerHTML = stats;
+  }
+  $("#rk-view").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; RK = b.dataset.v; rankRender(); });
+  $("#rk-refresh").addEventListener("click", dLoad);
+  $("#rk-csv").addEventListener("click", () => {
+    if (!RKD.length) { toast("Nothing to download yet."); return; }
+    const cell = v => { const t = String(v == null ? "" : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const blob = new Blob(["﻿" + RKD.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "step-team-ranking-" + RK + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  window.__rkReady = true;
+  rankRender();
   (async function dGoLive() {
     for (let i = 0; i < 15 && !dLive(); i++) await new Promise(r => setTimeout(r, 400));
     if (dLive()) await dLoad();
