@@ -2764,7 +2764,8 @@ tr:hover .rm-m, .rm-m:focus-visible { opacity: 1; }
       D = { sheets, subs, att, mem, roster, cap, plans,
             letter: (id, w) => (panelOfTeam(id, w == null ? NOW : w) || {}).letter || "—",
             /* the seats on the panel that hears this team in week w */
-            seatsFor: (id, w) => ((panelOfTeam(id, w) || {}).panelists || []).map(x => x.seat).sort((a, b) => a - b),
+            /* a panelist saved with a "teams" list scores only those teams on this panel */
+            seatsFor: (id, w) => ((panelOfTeam(id, w) || {}).panelists || []).filter(x => !Array.isArray(x.teams) || !x.teams.length || x.teams.includes(id)).map(x => x.seat).sort((a, b) => a - b),
             seatName: (seat, fb) => ((roster.find(r => r.seat === seat) || {}).display_name) || fb || ("Seat " + seat),
             at: new Date() };
       $("#d-asof").textContent = "Live · " + D.at.toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
