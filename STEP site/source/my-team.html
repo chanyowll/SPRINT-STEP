@@ -1271,10 +1271,10 @@ window.__renderMyTeam = function(targetTeamId) {
     const acts = MM.actions || [];
     const hasStep = weeks.some(w => w.step > 0);
     const tbody = weeks.map(w => `<tr><td>${e(wkName(w))}</td><td class="n">${w.items}</td><td>${w.mentoring}</td><td>${w.panels}</td>` +
-      (hasStep ? `<td>${w.step}</td>` : "") + `<td>${w.done}</td><td>${w.partly}</td><td>${w.notdone}</td><td>${w.norecord}</td></tr>`).join("");
+      (hasStep ? `<td>${w.step}</td>` : "") + `<td class="c-done">${w.done}</td><td class="c-partly">${w.partly}</td><td class="c-not">${w.notdone}</td><td>${w.norecord}</td></tr>`).join("");
     const tot = k => weeks.reduce((a, w) => a + (w[k] || 0), 0);
     const tfoot = `<tr><td>Total</td><td>${tot("items")}</td><td>${tot("mentoring")}</td><td>${tot("panels")}</td>` +
-      (hasStep ? `<td>${tot("step")}</td>` : "") + `<td>${tot("done")}</td><td>${tot("partly")}</td><td>${tot("notdone")}</td><td>${tot("norecord")}</td></tr>`;
+      (hasStep ? `<td>${tot("step")}</td>` : "") + `<td class="c-done">${tot("done")}</td><td class="c-partly">${tot("partly")}</td><td class="c-not">${tot("notdone")}</td><td>${tot("norecord")}</td></tr>`;
 
     const SRC = [["Mentoring", "M"], ["Panel", "P"]].concat(hasStep ? [["STEP team", "S"]] : []);
     const COL = { "Done": "#3a9d5d", "Partly done": "#e0b03a", "Not done": "#d64545", "No record yet": "#c5cbd1" };
@@ -1330,6 +1330,7 @@ window.__renderMyTeam = function(targetTeamId) {
       ${themes}
       <p class="mm-note">${e(MM.themes_note || "")}</p>
 
+      <div class="mm-dircard">
       <h3 class="mm-h">Direction card</h3>
       <div class="mm-boxes">
         <div class="mm-box"><h4>Where the team is now</h4><p>${e(D.now)}</p></div>
@@ -1343,6 +1344,7 @@ window.__renderMyTeam = function(targetTeamId) {
       </div>
       ${D.watch ? `<p class="mm-p"><b>What to watch:</b> ${e(D.watch)}</p>` : ""}
       ${D.open ? `<p class="mm-p"><b>Open questions:</b> ${e(D.open)}</p>` : ""}
+      </div>
 
       <h3 class="mm-h">Actions week by week</h3>
       <div class="mm-wrap"><table class="mm-tbl">
