@@ -376,13 +376,14 @@
     </div>
   </section>
 
-  <!-- ===== Thematic analysis of the panel's comments ===== -->
+  <!-- ===== Mixed-method analysis (Creswell & Plano Clark): the team's own mid-program results ===== -->
   <section id="themes">
     <div class="section-head">
-      <div class="eyebrow">Thematic analysis</div>
+      <div class="eyebrow">Mixed-Method Analysis by Creswell &amp; Plano Clark</div>
       <h2>What panelists and mentors keep saying</h2>
       <p class="lede" id="ta-method">—</p>
     </div>
+    <div id="mm" hidden></div>
     <div class="tw-ta">
       <div>
         <div class="tw-claim reveal">
@@ -1206,6 +1207,175 @@ window.__renderMyTeam = function(targetTeamId) {
       `Coded by the STEP AI assistant from ${I.based_on} panel comments (${I.weeks}), then checked and released by ` +
       `${I.reviewed_by} on ${helpers.fmtDate(I.reviewed_on + "T09:00:00+08:00")}. Advisory only — it does not affect your grade.`;
   }
+
+  /* Mixed-method analysis (Creswell & Plano Clark): this team's own mid-program
+     results, read from midprogram-data.js. Only the team's
+     own row, so another team's findings are never in the page. */
+  (function () {
+    const host = document.getElementById("mm");
+    const oldBlock = document.querySelector("#themes .tw-ta");
+    const lede = document.getElementById("ta-method");
+    if (!host) return;
+    const MM = TW.midprogram && TW.midprogram.payload;
+    if (!MM) { host.hidden = true; host.innerHTML = ""; if (oldBlock) oldBlock.hidden = false; return; }
+    host.hidden = false; if (oldBlock) oldBlock.hidden = true;
+
+    const e = s => esc(s == null ? "" : String(s));
+    const meta = MM.meta || {};
+    const nice = d => { try { return helpers.fmtDate(d + "T09:00:00+08:00"); } catch (x) { return d; } };
+    if (lede) lede.textContent =
+      "Numbers (outputs, attendance, FASTRAC progress and panel scores) read together with words (what your mentor and the " +
+      "panelists said), following the mixed-methods approach of Creswell and Plano Clark. Records up to the " +
+      nice(meta.records_to || "2026-12-12") + " feedback session.";
+
+    const WN = { "Numbers and words agree": "agree", "Words add detail": "detail", "Numbers and words disagree": "disagree",
+                 "Mixed": "mixed", "Only one source": "one" };
+    const ST = { "Done": ["done", "Done"], "Partly done": ["partly", "Partly done"], "Not done": ["not", "Not done"],
+                 "No record yet": ["none", "No record yet"] };
+    const wkName = w => "Week " + w.week + (w.date ? " (" + w.date + ")" : "");
+    const clip = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+
+    /* findings */
+    const finds = (MM.findings || []).map(f => `
+      <article class="mm-find">
+        <span class="mm-n">${e(f.n)}</span>
+        <div>
+          <p class="mm-ft">${e(f.text)}</p>
+          <div class="mm-tags">
+            <span class="mm-tag cw wn-${WN[f.wn] || "one"}"><i>Numbers vs words</i>${e(f.wn)}</span>
+            <span class="mm-tag add"><i>How sure</i>${e(f.sure)}</span>
+            <span class="mm-tag add${f.risk === "Yes" ? " risk-yes" : ""}"><i>Risk to finishing</i>${e(f.risk)}</span>
+          </div>
+        </div>
+      </article>`).join("");
+
+    /* themes */
+    const themes = (MM.themes || []).map(t => `
+      <div class="mm-theme">
+        <b>${e(t.title)}</b>
+        <div class="chips"><span class="mm-chip">${e(t.topic)}</span><span class="mm-chip${t.type === "Direction" ? " dir" : ""}">${e(t.type)}</span></div>
+        <p>${e(t.detail)}</p>
+      </div>`).join("");
+
+    /* direction card */
+    const D = MM.direction || {};
+    const steps = (D.steps || []).map(s => `
+      <div class="mm-srow">
+        <div class="who" data-l="Who">${e(s.who)}</div><div data-l="What">${e(s.what)}</div>
+        <div data-l="By when">${e(s.by)}</div><div data-l="Done when">${e(s.done)}</div>
+        <div class="fn" data-l="Finding"><span class="mm-fn">${e(s.finding)}</span></div>
+      </div>`).join("");
+
+    /* actions week by week: table + one stacked bar per source and week */
+    const weeks = MM.weeks || [];
+    const acts = MM.actions || [];
+    const hasStep = weeks.some(w => w.step > 0);
+    const tbody = weeks.map(w => `<tr><td>${e(wkName(w))}</td><td class="n">${w.items}</td><td>${w.mentoring}</td><td>${w.panels}</td>` +
+      (hasStep ? `<td>${w.step}</td>` : "") + `<td>${w.done}</td><td>${w.partly}</td><td>${w.notdone}</td><td>${w.norecord}</td></tr>`).join("");
+    const tot = k => weeks.reduce((a, w) => a + (w[k] || 0), 0);
+    const tfoot = `<tr><td>Total</td><td>${tot("items")}</td><td>${tot("mentoring")}</td><td>${tot("panels")}</td>` +
+      (hasStep ? `<td>${tot("step")}</td>` : "") + `<td>${tot("done")}</td><td>${tot("partly")}</td><td>${tot("notdone")}</td><td>${tot("norecord")}</td></tr>`;
+
+    const SRC = [["Mentoring", "M"], ["Panel", "P"]].concat(hasStep ? [["STEP team", "S"]] : []);
+    const COL = { "Done": "#3a9d5d", "Partly done": "#e0b03a", "Not done": "#d64545", "No record yet": "#c5cbd1" };
+    const grp = weeks.map(w => SRC.map(([src, ab]) => {
+      const A = acts.filter(a => a.week === w.week && String(a.frm).split(":")[0] === src);
+      return { ab, n: A.length, c: Object.keys(COL).map(k => [k, A.filter(a => a.status === k).length]) };
+    }));
+    const maxN = Math.max(4, ...grp.flat().map(g => g.n));
+    const top = Math.ceil(maxN / 2) * 2;
+    const CW = 640, CH = 250, L = 38, R = 10, T = 18, B = 46, pw = CW - L - R, ph = CH - T - B;
+    const gw = pw / Math.max(1, weeks.length), bw = Math.min(26, gw / (SRC.length + 1));
+    let svg = `<svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Actions raised each week by source (M mentoring, P panel) and what happened to them">`;
+    for (let v = 0; v <= top; v += top / 4) {
+      const y = T + ph - (v / top) * ph;
+      svg += `<line x1="${L}" x2="${CW - R}" y1="${y}" y2="${y}" stroke="#e6ebf0"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5a6470">${Math.round(v)}</text>`;
+    }
+    weeks.forEach((w, i) => {
+      const x0 = L + i * gw + (gw - bw * SRC.length - 4 * (SRC.length - 1)) / 2;
+      grp[i].forEach((g, j) => {
+        const x = x0 + j * (bw + 4); let y = T + ph;
+        g.c.forEach(([k, n]) => { if (!n) return; const h = n / top * ph; y -= h;
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${COL[k]}"/>`; });
+        if (g.n) svg += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="10.5" fill="#1e2a36">${g.n}</text>`;
+        svg += `<text x="${x + bw / 2}" y="${T + ph + 13}" text-anchor="middle" font-size="10" fill="#5a6470">${g.ab}</text>`;
+      });
+      svg += `<text x="${L + i * gw + gw / 2}" y="${T + ph + 31}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a36">Week ${e(w.week)}</text>`;
+    });
+    svg += `</svg>`;
+
+    /* what they acted on */
+    const acted = weeks.map(w => {
+      const A = acts.filter(a => a.week === w.week && (a.status === "Done" || a.status === "Partly done"));
+      if (!A.length) return `<div class="mm-wk empty"><header><b>${e(wkName(w))}</b><span>${A.length} of ${w.items} acted on</span></header><em>Nothing acted on yet on record</em></div>`;
+      return `<div class="mm-wk"><header><b>${e(wkName(w))}</b><span>${A.length} of ${w.items} acted on</span></header><ul>` +
+        A.slice(0, 4).map(a => `<li><b>${a.status === "Done" ? "Done" : "Partly"}:</b> ${e(clip(a.action, 96))}</li>`).join("") +
+        `</ul>` + (A.length > 4 ? `<em>and ${A.length - 4} more</em>` : "") + `</div>`;
+    }).join("");
+
+    /* the full action list, behind a button */
+    const rows = acts.map(a => { const s = ST[a.status] || ["none", a.status];
+      return `<tr><td>${e(a.id)}</td><td>Wk ${e(a.week)}</td><td>${e(a.action)}</td><td>${e(a.frm)}</td>` +
+             `<td><span class="mm-pill ${s[0]}">${e(s[1])}</span></td><td>${e(a.seen)}</td></tr>`; }).join("");
+
+    host.innerHTML = `
+      <p class="mm-key"><span class="cw"><i></i>Step from the method: numbers and words compared</span>
+        <span class="add"><i></i>Added by the STEP team: how sure, risk to finishing</span></p>
+
+      <h3 class="mm-h">Findings</h3>
+      ${finds}
+      <p class="mm-note">“Mixed” means scores and comments agree in some weeks and not in others. Low-confidence findings are open questions, not conclusions.</p>
+
+      <h3 class="mm-h">Themes from mentoring and panels</h3>
+      ${themes}
+      <p class="mm-note">${e(MM.themes_note || "")}</p>
+
+      <h3 class="mm-h">Direction card</h3>
+      <div class="mm-boxes">
+        <div class="mm-box"><h4>Where the team is now</h4><p>${e(D.now)}</p></div>
+        <div class="mm-box"><h4>Where the team is heading</h4><p>${e(D.heading)}</p></div>
+        <div class="mm-box"><h4>What is still missing</h4><p>${e(D.missing)}</p></div>
+      </div>
+      <h3 class="mm-h" style="font-size:16px;margin-bottom:var(--s2)">Next steps</h3>
+      <div class="mm-steps">
+        <div class="mm-srow hd"><div>Who</div><div>What</div><div>By when</div><div>Done when</div><div style="text-align:center">Finding</div></div>
+        ${steps}
+      </div>
+      ${D.watch ? `<p class="mm-p"><b>What to watch:</b> ${e(D.watch)}</p>` : ""}
+      ${D.open ? `<p class="mm-p"><b>Open questions:</b> ${e(D.open)}</p>` : ""}
+
+      <h3 class="mm-h">Actions week by week</h3>
+      <div class="mm-wrap"><table class="mm-tbl">
+        <thead><tr><th>Week raised</th><th>Items</th><th>From mentoring</th><th>From panels</th>${hasStep ? "<th>From STEP team</th>" : ""}<th>Done</th><th>Partly done</th><th>Not done</th><th>No record yet</th></tr></thead>
+        <tbody>${tbody}</tbody><tfoot>${tfoot}</tfoot></table></div>
+      <div class="mm-chart">${svg}
+        <div class="mm-leg"><span class="s-done"><i></i>Done</span><span class="s-partly"><i></i>Partly done</span><span class="s-not"><i></i>Not done</span><span class="s-none"><i></i>No record yet</span><span>M = mentoring, P = panel${hasStep ? ", S = STEP team" : ""}</span></div></div>
+
+      <h3 class="mm-h">What you acted on, week by week</h3>
+      <p class="mm-sub">Actions that are done or partly done, grouped by the week the advice was given.</p>
+      <div class="mm-weeks">${acted}</div>
+
+      <div class="mm-alwrap">
+        <button class="mm-albtn" type="button" id="mm-albtn" aria-expanded="false" aria-controls="mm-al">
+          <span>See all action list</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="mm-al" id="mm-al" hidden>
+          <p class="mm-sub">${acts.length} actions raised in mentoring and panel sessions, each with its status and what was seen since.</p>
+          <div class="mm-wrap"><table class="mm-tbl">
+            <thead><tr><th>#</th><th>Week</th><th>Action</th><th>From</th><th>Status</th><th>What we saw since</th></tr></thead>
+            <tbody>${rows}</tbody></table></div>
+        </div>
+      </div>
+      <p class="mm-note" style="margin-top:var(--s5)">Prepared by the STEP team on ${e(nice(meta.prepared || "2026-12-23"))}. FASTRAC items are as of ${e(nice(meta.fastrac_state || "2026-12-21"))}. Advisory only. It does not affect your grade.</p>`;
+
+    const btn = document.getElementById("mm-albtn"), box = document.getElementById("mm-al");
+    if (btn && box) btn.addEventListener("click", () => {
+      const open = box.hidden; box.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.firstElementChild.textContent = open ? "Hide action list" : "See all action list";
+    });
+  })();
 
   /* the session under each bar: LS learning session, FS feedback session
      (a lone "L" read as "late"); other sessions keep their first letter */

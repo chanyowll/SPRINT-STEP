@@ -243,6 +243,7 @@
       ],
       handins,
       insight,
+      midprogram: (window.STEP_MIDPROGRAM && window.STEP_MIDPROGRAM[teamId]) || null,
     };
   }
 
